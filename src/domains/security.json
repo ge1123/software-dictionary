@@ -941,6 +941,20 @@
           "https://www.rfc-editor.org/rfc/rfc7516"
         ]
       ]
+    },
+    {
+      "id": "mtls",
+      "en": "Mutual TLS (mTLS)",
+      "zh": "雙向 TLS 驗證",
+      "category": "身分驗證",
+      "definition": "TLS 連線中伺服器與客戶端皆依信任政策驗證對方憑證。",
+      "example": "服務間呼叫 API 時雙方驗證憑證，再執行應用層授權。",
+      "sources": [
+        [
+          "Mutual TLS (mTLS) ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc8446"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1604,6 +1618,43 @@
         ]
       ],
       "note": "JWT 是 claims 格式，JWS/JWE 是 JOSE 保護機制；可巢狀組合，不是三種互斥權杖。"
+    },
+    {
+      "id": "api-protection",
+      "title": "API 驗證與請求保護比較",
+      "headers": [
+        "機制",
+        "主要用途",
+        "保護能力",
+        "限制"
+      ],
+      "rows": [
+        [
+          "api-key",
+          "辨識呼叫端或授權",
+          "依服務檢查金鑰與權限",
+          "通常持有即可用，不驗證請求內容"
+        ],
+        [
+          "hmac",
+          "訊息認證",
+          "驗證共享秘密持有者及已簽署內容",
+          "須管理共享秘密與防重放"
+        ],
+        [
+          "oauth-2",
+          "有限授權",
+          "以權杖表達授權",
+          "不自行加密傳輸或保證使用者登入"
+        ],
+        [
+          "mtls",
+          "雙向 TLS 驗證",
+          "驗證雙方憑證及保護連線",
+          "須管理憑證、信任鏈與輪替；不代替應用授權"
+        ]
+      ],
+      "note": "可組合 OAuth 2.0 與 mTLS、TLS 與 HMAC 等；保護層級不同。"
     }
   ],
   "relations": [

@@ -24,14 +24,17 @@
       </dl>
       <h2>{{ selected.domain === 'commerce' && selected.sources ? "專案實例" : "使用情境" }}</h2>
       <p>{{ selected.example }}</p>
-      <section v-for="table in selected.exampleTables" :key="table.title" class="term-example">
+      <section v-for="table in detailTables" :key="table.id ?? table.title" class="term-example">
         <div class="term-table-scroll" tabindex="0" role="region" :aria-label="table.title">
           <table>
             <caption>{{ table.title }}</caption>
             <thead><tr><th v-for="heading in table.headers" :key="heading" scope="col">{{ heading }}</th></tr></thead>
             <tbody>
-              <tr v-for="[label, ...cells] in table.rows" :key="label">
-                <th scope="row">{{ label }}</th>
+              <tr v-for="[label, ...cells] in table.rows" :key="table.linked ? label.id : label">
+                <th scope="row">
+                  <a v-if="table.linked" :href="'#'+label.id" :aria-current="label.id === selected.id ? 'page' : undefined">{{ label.en }} · {{ label.zh }}</a>
+                  <template v-else>{{ label }}</template>
+                </th>
                 <td v-for="(cell, index) in cells" :key="index">{{ cell }}</td>
               </tr>
             </tbody>

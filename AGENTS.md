@@ -36,6 +36,7 @@
 - domain 與詞條 id 使用小寫英文、數字與連字號；發布後保留原 id。分類在領域內命名，新增詞條時優先沿用既有分類。
 - 同領域關係寫成 `["group-by", "having"]`。跨領域在其中一份領域檔寫一次，例如 Redis 的關係可指向 `sql/transaction`。端點必須已存在。
 - 主題清單使用 `#/topics/<domain>`。SQL 保留既有網址，例如 `#acid`。其他領域使用 `#領域/詞條`，例如 `#redis/ttl`。不同領域可以使用相同的本地詞條 id。
+- 共用技術比較表使用領域頂層 `comparisonTables`：每張表含 id、title、headers、rows、note；每列第一格是詞條參照（同領域 id 或跨領域 domain/id），其餘欄位是文字。所有列中的詞條頁都顯示該表，同一詞條可參與多張表。既有 exampleTables 與 comparison.group 不變。
 - 新領域從 [可複製的 Redis 樣板](templates/domain.json) 開始，換成該領域的名稱、內容與分類，在 `src/terms.js` 匯入並加入 domains。範例區塊支援 SQL、程式碼、CLI、HTTP 與設定片段；純概念詞條只填必要欄位。
 - 發布前執行 `npm run check`、`npm run build`。檢查詳情網址、雙向連結及返回清單。範例若需要特定資料庫，區分已實測結果與預期結果。
 

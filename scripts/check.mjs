@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { guides } from '../src/guides.js';
-import { domains, relations, relatedTerms, terms } from '../src/terms.js';
+import { domains, relations, relatedTerms, terms, comparisonTables, comparisonTablesFor } from '../src/terms.js';
 const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 assert.equal(new Set(domains.map(domain => domain.id)).size, domains.length);
 for (const domain of domains) {
@@ -46,6 +46,35 @@ for (const term of terms) {
 }
 assert.ok(ids.size);
 console.log('Validated', ids.size, 'entries.');
+
+// Shared detail tables have unique IDs and valid, distinct linked rows.
+const tableIds = new Set();
+for (const table of comparisonTables) {
+  assert.match(table.id, slug);
+  assert.ok(!tableIds.has(table.id), table.id);
+  tableIds.add(table.id);
+  assert.ok(table.title.trim() && table.note.trim(), table.id);
+  assert.ok(table.headers.length >= 2 && table.headers.every(h => typeof h === 'string' && h.trim()), table.id);
+  assert.ok(table.rows.length >= 2, table.id);
+  const members = new Set();
+  for (const [term, ...cells] of table.rows) {
+    assert.ok(term && ids.has(term.id) && !members.has(term.id), table.id + ' row reference');
+    members.add(term.id);
+    assert.equal(cells.length, table.headers.length - 1, table.id);
+    assert.ok(cells.every(cell => typeof cell === 'string' && cell.trim()), table.id);
+    assert.ok(comparisonTablesFor(term.id).includes(table), term.id);
+  }
+}
+const authenticationMethods = comparisonTables.find(table => table.id === 'authentication-methods');
+assert.ok(authenticationMethods, 'authentication methods table');
+const expectedMethods = ['http-basic', 'api-key', 'ssh-key-authentication', 'session-based-authentication', 'openid-connect'].map(id => 'security/' + id);
+assert.deepEqual(authenticationMethods.rows.map(([term]) => term.id), expectedMethods);
+assert.ok(!comparisonTablesFor('security/hmac').includes(authenticationMethods));
+const apiKey = terms.find(term => term.id === 'security/api-key');
+assert.equal(apiKey.comparison.group, 'api-key-hmac');
+const overlappingTable = { ...authenticationMethods, id: 'overlap-fixture' };
+assert.deepEqual(comparisonTablesFor(apiKey.id, [authenticationMethods, overlappingTable]), [authenticationMethods, overlappingTable]);
+console.log('Validated', comparisonTables.length, 'shared comparison tables.');
 for (const { id, sample } of terms) {
   if (!sample) continue;
   for (const key of ['language', 'setup', 'code', 'result']) assert.ok(sample[key]?.trim(), id);

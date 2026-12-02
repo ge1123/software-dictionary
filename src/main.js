@@ -1,5 +1,5 @@
 import { createApp, computed, watch, onUnmounted, ref } from 'vue/dist/vue.esm-bundler.js';
-import { resolveEntryId, relatedTerms, domains, plannedTopics, terms } from './terms.js';
+import { resolveEntryId, relatedTerms, domains, plannedTopics, terms, comparisonTablesFor } from './terms.js';
 import { guides } from './guides.js';
 import modelIndex from './model-atlas/index.json' with { type: 'json' };
 import './style.css';
@@ -50,6 +50,10 @@ createApp({
       const group = selected.value?.comparison?.group;
       return group ? domainTerms.value.filter(term => term.comparison?.group === group) : [];
     });
+    const detailTables = computed(() => [
+      ...(selected.value?.exampleTables ?? []),
+      ...comparisonTablesFor(selected.value?.id)
+    ]);
     const questions = computed(() => domainTerms.value.filter(term => term.lookupQuestion));
     const linkedModels = computed(() => modelIndex.chapters.filter(chapter => chapter.term === selected.value?.id));
     const linkedGuides = computed(() => guides.filter(guide => selected.value
@@ -104,6 +108,6 @@ createApp({
       document.title = (term?.en ?? topic?.name ?? '主題索引') + ' · Software Dictionary';
     }, { immediate: true });
     const related = computed(() => relatedTerms(slug.value));
-    return { goBack, hasPrevious, isolationEntries, isolationColumns, isolationRows, linkedModels, linkedGuides, modelCases, questions, comparison, withdrawn, domains, plannedTopics, domain, related, query, category, categories, filtered, reset, selected, title };
+    return { goBack, hasPrevious, isolationEntries, isolationColumns, isolationRows, linkedModels, linkedGuides, modelCases, questions, comparison, detailTables, withdrawn, domains, plannedTopics, domain, related, query, category, categories, filtered, reset, selected, title };
   }
 }).mount('#app');

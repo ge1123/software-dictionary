@@ -65,6 +65,22 @@ function resolveReference(domain, ref) {
   return slug ? entryId(scope, slug) : entryId(domain, scope);
 }
 
+// Shared tables belong to a domain once, but rows can link to any domain.
+const termsById = new Map(terms.map(term => [term.id, term]));
+export const comparisonTables = domains.flatMap(domain =>
+  (domain.comparisonTables ?? []).map(table => ({
+    ...table,
+    linked: true,
+    rows: table.rows.map(([reference, ...cells]) => [
+      termsById.get(resolveReference(domain.id, reference)), ...cells
+    ])
+  }))
+);
+
+export function comparisonTablesFor(id, tables = comparisonTables) {
+  return tables.filter(table => table.rows.some(([term]) => term?.id === id));
+}
+
 export const relations = domains.flatMap(domain =>
   domain.relations.map(([from, to, reasons]) => [
     resolveReference(domain.id, from), resolveReference(domain.id, to), reasons

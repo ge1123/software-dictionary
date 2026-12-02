@@ -1151,6 +1151,62 @@
           "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
         ]
       ]
+    },
+    {
+      "id": "firewall",
+      "en": "Firewall",
+      "zh": "防火牆",
+      "category": "網路安全",
+      "definition": "根據安全政策控制網路間或主機的流量。",
+      "example": "僅允許應用伺服器連線到資料庫指定連接埠。",
+      "sources": [
+        [
+          "Firewall ／ 參考文件",
+          "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+        ]
+      ]
+    },
+    {
+      "id": "waf",
+      "en": "Web Application Firewall (WAF)",
+      "zh": "網頁應用程式防火牆",
+      "category": "網路安全",
+      "definition": "監控並依規則處理 HTTP 應用流量的安全防護。",
+      "example": "在網站入口攔截符合已知攻擊規則的請求。",
+      "sources": [
+        [
+          "Web Application Firewall (WAF) ／ 參考文件",
+          "https://owasp.org/www-community/Web_Application_Firewall"
+        ]
+      ]
+    },
+    {
+      "id": "ids",
+      "en": "Intrusion Detection System (IDS)",
+      "zh": "入侵偵測系統",
+      "category": "網路安全",
+      "definition": "監控系統或網路事件，識別可能的入侵並告警。",
+      "example": "安全團隊調查 IDS 產生的異常流量告警。",
+      "sources": [
+        [
+          "Intrusion Detection System (IDS) ／ 參考文件",
+          "https://csrc.nist.gov/pubs/sp/800/94/final"
+        ]
+      ]
+    },
+    {
+      "id": "ips",
+      "en": "Intrusion Prevention System (IPS)",
+      "zh": "入侵防禦系統",
+      "category": "網路安全",
+      "definition": "偵測可疑活動並具備主動阻擋能力的系統。",
+      "example": "流量經過 IPS 時依政策阻擋已辨識的攻擊。",
+      "sources": [
+        [
+          "Intrusion Prevention System (IPS) ／ 參考文件",
+          "https://csrc.nist.gov/pubs/sp/800/94/final"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1984,6 +2040,43 @@
         ]
       ],
       "note": "Cookie 可設定 HttpOnly；Web Storage 無此屬性。保存機制不等同身分驗證或伺服器授權。"
+    },
+    {
+      "id": "network-defenses",
+      "title": "網路安全防護比較",
+      "headers": [
+        "機制",
+        "判斷依據",
+        "行為",
+        "限制"
+      ],
+      "rows": [
+        [
+          "firewall",
+          "網路流量及規則，依產品可含應用層",
+          "允許或阻擋連線",
+          "不一定理解應用漏洞"
+        ],
+        [
+          "waf",
+          "HTTP 請求與應用層規則",
+          "偵測或阻擋可疑 Web 流量",
+          "不能代替安全程式碼及授權"
+        ],
+        [
+          "ids",
+          "流量、事件、特徵或異常",
+          "偵測並告警",
+          "通常不直接阻擋；可能誤報"
+        ],
+        [
+          "ips",
+          "流量、特徵或異常",
+          "可在流量路徑阻擋",
+          "誤判可能影響正常服務"
+        ]
+      ],
+      "note": "WAF 聚焦 Web；IDS/IPS 描述偵測與防止功能，現代產品可整合多種能力。"
     }
   ],
   "relations": [

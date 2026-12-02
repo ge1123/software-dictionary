@@ -1277,6 +1277,34 @@
           "https://csrc.nist.gov/pubs/sp/800/207/final"
         ]
       ]
+    },
+    {
+      "id": "masking",
+      "en": "Data Masking",
+      "zh": "資料遮罩",
+      "category": "密碼學",
+      "definition": "隱藏或替換資料中的敏感部分，以減少呈現或複製時的暴露。",
+      "example": "客服介面只顯示卡號末四碼。",
+      "sources": [
+        [
+          "Data Masking ／ 參考文件",
+          "https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking"
+        ]
+      ]
+    },
+    {
+      "id": "tokenization",
+      "en": "Data Tokenization",
+      "zh": "資料代碼化",
+      "category": "密碼學",
+      "definition": "以替代代碼取代敏感值，依設計控制原始資料的還原。",
+      "example": "支付系統保存支付代碼，而非在一般業務資料庫保存卡號。",
+      "sources": [
+        [
+          "Data Tokenization ／ 參考文件",
+          "https://www.pcisecuritystandards.org/documents/Tokenization_Product_Security_Guidelines.pdf"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2209,6 +2237,48 @@
         ]
       ],
       "note": "VPN 與 SSH Tunnel 是連線機制；ZTNA 是以資源為中心的存取架構，可使用安全通道。"
+    },
+    {
+      "id": "data-protection",
+      "title": "資料保護比較",
+      "headers": [
+        "機制",
+        "目的",
+        "可逆性",
+        "適用情境",
+        "限制"
+      ],
+      "rows": [
+        [
+          "encryption",
+          "保護機密性",
+          "持有金鑰可解密",
+          "保存或傳輸敏感資料",
+          "須管理金鑰"
+        ],
+        [
+          "hashing",
+          "產生固定長度摘要",
+          "一般不可逆",
+          "完整性比對；密碼須用專用演算法",
+          "低熵輸入可被猜測"
+        ],
+        [
+          "masking",
+          "減少敏感資訊的顯示",
+          "依靜態或動態遮罩設計而異",
+          "客服畫面、測試資料",
+          "動態遮罩不等同移除原始資料或存取控制"
+        ],
+        [
+          "tokenization",
+          "以替代值取代敏感資料",
+          "依設計可透過受控映射還原或不可還原",
+          "支付卡、個資欄位",
+          "映射或替代值服務須保護；不一定提供加密"
+        ]
+      ],
+      "note": "依資料用途選擇並可組合；遮罩與代碼化不能自動取代授權或加密。"
     }
   ],
   "relations": [

@@ -955,6 +955,76 @@
           "https://www.rfc-editor.org/rfc/rfc8446"
         ]
       ]
+    },
+    {
+      "id": "sha-256",
+      "en": "SHA-256",
+      "zh": "SHA-256 雜湊",
+      "category": "密碼學",
+      "definition": "SHA-2 家族的 256 位元通用密碼學雜湊函數。",
+      "example": "比對下載檔案與可信的 SHA-256 摘要；不直接保存密碼。",
+      "sources": [
+        [
+          "SHA-256 ／ 參考文件",
+          "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+        ]
+      ]
+    },
+    {
+      "id": "bcrypt",
+      "en": "bcrypt",
+      "zh": "bcrypt 密碼雜湊",
+      "category": "密碼學",
+      "definition": "具 salt 與可調工作因子的密碼雜湊演算法。",
+      "example": "既有登入服務保存 bcrypt 結果並在登入時驗證。",
+      "sources": [
+        [
+          "bcrypt ／ 參考文件",
+          "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        ]
+      ]
+    },
+    {
+      "id": "scrypt",
+      "en": "scrypt",
+      "zh": "scrypt 金鑰衍生",
+      "category": "密碼學",
+      "definition": "設計為消耗記憶體及運算資源的密碼型金鑰衍生函數。",
+      "example": "用適當參數與 salt 衍生密碼驗證值。",
+      "sources": [
+        [
+          "scrypt ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc7914"
+        ]
+      ]
+    },
+    {
+      "id": "argon2",
+      "en": "Argon2",
+      "zh": "Argon2 密碼雜湊",
+      "category": "密碼學",
+      "definition": "可調記憶體、時間及平行度的密碼雜湊/金鑰衍生函數，常採 Argon2id。",
+      "example": "新系統依環境測量設定 Argon2id 的成本參數。",
+      "sources": [
+        [
+          "Argon2 ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc9106"
+        ]
+      ]
+    },
+    {
+      "id": "pbkdf2",
+      "en": "PBKDF2",
+      "zh": "密碼型金鑰衍生函數 2",
+      "category": "密碼學",
+      "definition": "使用 salt、迭代次數及偽隨機函數由密碼衍生金鑰。",
+      "example": "合規需求下使用適當迭代次數的 PBKDF2-HMAC。",
+      "sources": [
+        [
+          "PBKDF2 ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc8018"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1655,6 +1725,55 @@
         ]
       ],
       "note": "可組合 OAuth 2.0 與 mTLS、TLS 與 HMAC 等；保護層級不同。"
+    },
+    {
+      "id": "password-storage",
+      "title": "密碼保存機制比較",
+      "headers": [
+        "演算法",
+        "類型",
+        "資源成本",
+        "適用密碼保存",
+        "限制"
+      ],
+      "rows": [
+        [
+          "sha-256",
+          "快速通用雜湊",
+          "低",
+          "不應直接使用",
+          "即使加 salt，單次雜湊仍容易高速猜測"
+        ],
+        [
+          "bcrypt",
+          "密碼雜湊",
+          "可調 CPU 成本",
+          "可用於既有系統",
+          "通常有 72 bytes 輸入限制；須依實作處理"
+        ],
+        [
+          "scrypt",
+          "記憶體困難 KDF",
+          "可調 CPU、記憶體",
+          "適用",
+          "參數需依部署環境測量"
+        ],
+        [
+          "argon2",
+          "記憶體困難 KDF",
+          "可調記憶體、時間、平行度",
+          "Argon2id 為常見首選",
+          "需適當參數、salt 與資源限制"
+        ],
+        [
+          "pbkdf2",
+          "迭代式 KDF",
+          "可調迭代次數",
+          "合規或相容需求可用",
+          "記憶體成本低；迭代設定須適當"
+        ]
+      ],
+      "note": "一般快速雜湊不適合直接儲存密碼；使用獨立 salt、適當成本及成熟函式庫，並依實際環境調整。"
     }
   ],
   "relations": [

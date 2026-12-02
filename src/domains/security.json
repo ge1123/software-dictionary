@@ -1431,6 +1431,48 @@
           "https://www.rfc-editor.org/rfc/rfc9700"
         ]
       ]
+    },
+    {
+      "id": "service-principal",
+      "en": "Service Principal",
+      "zh": "服務主體",
+      "category": "身分驗證",
+      "definition": "Microsoft Entra 租戶內代表應用程式或服務的安全性主體，可被授予資源權限。",
+      "example": "CI 使用服務主體的聯邦憑證取得 Azure 權杖。",
+      "sources": [
+        [
+          "Service Principal ／ 參考文件",
+          "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+        ]
+      ]
+    },
+    {
+      "id": "managed-identity",
+      "en": "Managed Identity",
+      "zh": "受控識別",
+      "category": "身分驗證",
+      "definition": "Azure 代為管理憑證的工作負載身分，可向 Microsoft Entra 取得權杖。",
+      "example": "Container App 透過受控識別讀取獲授權的 Key Vault。",
+      "sources": [
+        [
+          "Managed Identity ／ 參考文件",
+          "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+        ]
+      ]
+    },
+    {
+      "id": "workload-identity-federation",
+      "en": "Workload Identity Federation",
+      "zh": "工作負載身分識別同盟",
+      "category": "身分驗證",
+      "definition": "建立對外部身分提供者的信任，使工作負載可交換短期權杖而不需保存長期用戶端秘密。",
+      "example": "GitHub Actions 使用 OIDC 與 Entra 設定的聯邦身分識別憑證取得 Azure 權杖。",
+      "sources": [
+        [
+          "Workload Identity Federation ／ 參考文件",
+          "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2509,6 +2551,48 @@
         ]
       ],
       "note": "三者互補：短效 access token 搭配 refresh token rotation 與撤銷；實際失效行為依伺服器驗證策略。"
+    },
+    {
+      "id": "automation-identity",
+      "title": "自動化身分驗證比較",
+      "headers": [
+        "機制",
+        "代表身分",
+        "憑證管理",
+        "適用情境",
+        "限制"
+      ],
+      "rows": [
+        [
+          "personal-access-token",
+          "個人帳號的授權",
+          "手動保管、輪替與撤銷",
+          "個人工具、相容性需求",
+          "可能與人員生命週期耦合"
+        ],
+        [
+          "service-principal",
+          "租戶內應用程式或服務身分",
+          "可用秘密、憑證或聯邦憑證取得權杖",
+          "跨環境應用及自動化",
+          "須配置最小權限與憑證生命週期"
+        ],
+        [
+          "managed-identity",
+          "Azure 管理的工作負載身分（特殊服務主體）",
+          "平台管理憑證與權杖取得",
+          "Azure 支援的執行環境",
+          "受平台及服務支援範圍限制"
+        ],
+        [
+          "workload-identity-federation",
+          "受信任的外部工作負載身分",
+          "交換短期權杖，不必保存長期用戶端秘密",
+          "GitHub Actions、Kubernetes 等跨信任域",
+          "須限制 issuer、subject、audience 與角色"
+        ]
+      ],
+      "note": "Service Principal 是身分物件，Managed Identity 是 Azure 管理的身分類型，Workload Identity Federation 是信任/取證機制，PAT 是存取憑證；不是四種互斥格式。"
     }
   ],
   "relations": [

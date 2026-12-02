@@ -12,7 +12,9 @@ import algorithms from './domains/algorithms.json' with { type: 'json' };
 
 import infra from './domains/infra.json' with { type: 'json' };
 
-export const domains = [sql, backend, dotnet, redis, mq, commerce, algorithms, infra];
+import security from './domains/security.json' with { type: 'json' };
+
+export const domains = [sql, backend, dotnet, redis, mq, commerce, algorithms, infra, security];
 
 // Only previously published URLs belong in this lookup.
 const formerBackendTopics = new Map([

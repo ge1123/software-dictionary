@@ -1,0 +1,21 @@
+{
+  "id": "security",
+  "name": "Security 資訊安全",
+  "terms": [
+    {
+      "id": "hmac",
+      "en": "Hash-based Message Authentication Code (HMAC)",
+      "zh": "雜湊式訊息驗證碼",
+      "category": "密碼學與請求驗證",
+      "definition": "使用共享密鑰與雜湊函數計算訊息驗證碼，讓持有同一密鑰的接收方驗證訊息完整性及其是否由持有密鑰的一方產生。HMAC 不會加密訊息，也不會單獨防止重放攻擊。",
+      "example": "合作方送出 API 請求時，以共享密鑰對約定的請求內容計算 HMAC；伺服器依相同規則重新計算，並以固定時間比較驗證碼。",
+      "sources": [
+        [
+          "RFC 2104 — HMAC",
+          "https://www.rfc-editor.org/rfc/rfc2104"
+        ]
+      ]
+    }
+  ],
+  "relations": []
+}

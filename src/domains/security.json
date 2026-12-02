@@ -745,6 +745,48 @@
           "https://owasp.org/www-project-api-security/"
         ]
       ]
+    },
+    {
+      "id": "http-only",
+      "en": "HttpOnly",
+      "zh": "禁止腳本存取 Cookie",
+      "category": "身分驗證",
+      "definition": "Cookie 的 HttpOnly 屬性限制頁面腳本讀取該 Cookie。",
+      "example": "登入 Cookie 設定 HttpOnly 後，document.cookie 不會列出該值。",
+      "sources": [
+        [
+          "HttpOnly ／ 參考文件",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie"
+        ]
+      ]
+    },
+    {
+      "id": "secure-cookie",
+      "en": "Secure Cookie",
+      "zh": "安全傳輸 Cookie",
+      "category": "身分驗證",
+      "definition": "Secure 屬性要求瀏覽器通常只透過安全連線傳送 Cookie。",
+      "example": "網站以 HTTPS 傳送帶 Secure 的工作階段 Cookie。",
+      "sources": [
+        [
+          "Secure Cookie ／ 參考文件",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie"
+        ]
+      ]
+    },
+    {
+      "id": "same-site",
+      "en": "SameSite",
+      "zh": "同站 Cookie 限制",
+      "category": "身分驗證",
+      "definition": "Cookie 的 SameSite 屬性依請求是否跨站及導航方式限制 Cookie 傳送。",
+      "example": "SameSite=Lax 可限制多數跨站子資源請求攜帶登入 Cookie。",
+      "sources": [
+        [
+          "SameSite ／ 參考文件",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -952,6 +994,43 @@
         ]
       ],
       "note": "Session cookie 是傳輸/保存方式，Session token 是值；OAuth access token 不等同登入憑證。"
+    },
+    {
+      "id": "cookie-security",
+      "title": "Cookie 安全屬性比較",
+      "headers": [
+        "屬性",
+        "限制行為",
+        "防禦目標",
+        "保護限制"
+      ],
+      "rows": [
+        [
+          "http-only",
+          "禁止一般頁面 JavaScript 透過 document.cookie 讀取該 Cookie",
+          "降低 XSS 直接竊取 Cookie",
+          "仍會隨符合條件的請求送出；不阻止 XSS 代發請求"
+        ],
+        [
+          "secure-cookie",
+          "通常只經 HTTPS 傳送（localhost 有例外）",
+          "降低明文傳輸外洩",
+          "不限制 JavaScript 讀取，也不阻止 CSRF"
+        ],
+        [
+          "same-site",
+          "依 Strict/Lax/None 限制跨站情境的 Cookie 傳送",
+          "降低 CSRF",
+          "不是完整 CSRF 防護；None 通常須搭配 Secure"
+        ],
+        [
+          "cookie-security-attributes",
+          "組合使用 HttpOnly、Secure、SameSite",
+          "降低多種 Cookie 風險",
+          "不能取代 XSS 防護、CSRF 驗證與伺服器端工作階段管理"
+        ]
+      ],
+      "note": "三個屬性可同時設定，並非互相替代；SameSite 的 site 與 origin 不同。"
     }
   ],
   "relations": [

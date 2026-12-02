@@ -731,5 +731,198 @@
       ]
     }
   ],
-  "relations": []
+  "relations": [
+    [
+      "authentication",
+      "backend/authentication",
+      {
+        "forward": "查閱身分驗證的正式定義及登入情境。",
+        "reverse": "從 Security 分類查閱各種身分驗證方式。"
+      }
+    ],
+    [
+      "authorization",
+      "backend/authorization",
+      {
+        "forward": "查閱授權的正式定義與資源操作權限情境。",
+        "reverse": "從 Security 分類查閱授權及存取控制機制。"
+      }
+    ],
+    [
+      "mfa",
+      "backend/access-credential",
+      {
+        "forward": "比較使用者登入與其他存取憑證的適用場景。",
+        "reverse": "了解雙因素與多因素驗證的差別。"
+      }
+    ],
+    [
+      "openid-connect",
+      "backend/access-credential",
+      {
+        "forward": "比較 OIDC 登入、工作階段與 API 存取憑證。",
+        "reverse": "了解 OIDC 如何提供使用者身分驗證。"
+      }
+    ],
+    [
+      "ssh-key-authentication",
+      "backend/access-credential",
+      {
+        "forward": "比較 Git SSH 與 HTTPS 權杖的使用情境。",
+        "reverse": "了解 SSH 如何證明持有私鑰。"
+      }
+    ],
+    [
+      "personal-access-token",
+      "backend/access-credential",
+      {
+        "forward": "比較個人權杖與其他 Git 存取憑證的取捨。",
+        "reverse": "了解 PAT 代表的個人存取權限。"
+      }
+    ],
+    [
+      "deploy-key",
+      "backend/access-credential",
+      {
+        "forward": "比較部署主機與個人帳號的憑證使用方式。",
+        "reverse": "了解部署金鑰如何限制在單一儲存庫。"
+      }
+    ],
+    [
+      "ci-token",
+      "backend/access-credential",
+      {
+        "forward": "比較 CI 工作流程與其他身分的憑證使用方式。",
+        "reverse": "了解自動化工作流程使用的權杖。"
+      }
+    ],
+    [
+      "oauth-access-token",
+      "backend/access-credential",
+      {
+        "forward": "比較委派使用者權限與服務本身的權限。",
+        "reverse": "了解 OAuth 存取權杖的用途。"
+      }
+    ],
+    [
+      "session-token",
+      "backend/access-credential",
+      {
+        "forward": "比較瀏覽器工作階段與其他存取憑證。",
+        "reverse": "了解 Session token 與 Session cookie 的關係。"
+      }
+    ],
+    [
+      "ssh-key-pair",
+      "backend/access-credential",
+      {
+        "forward": "比較 SSH 私鑰與其他存取憑證的保管取捨。",
+        "reverse": "了解 SSH 公鑰與私鑰的分工。"
+      }
+    ],
+    [
+      "session-based-authentication",
+      "backend/authentication",
+      {
+        "forward": "了解工作階段式登入所實現的身分驗證目的。",
+        "reverse": "了解後續請求如何恢復登入身分。"
+      }
+    ],
+    [
+      "http-basic",
+      "backend/authentication",
+      {
+        "forward": "了解 Basic 驗證所要確認的身分。",
+        "reverse": "了解 HTTP Basic 如何傳送帳號密碼。"
+      }
+    ],
+    [
+      "api-key",
+      "backend/access-credential",
+      {
+        "forward": "了解 API 存取憑證的一般用途與身分區別。",
+        "reverse": "了解服務發放的 API 金鑰如何辨識呼叫端或授予存取能力。"
+      }
+    ],
+    [
+      "oauth-2",
+      "backend/authorization",
+      {
+        "forward": "了解 OAuth 授權與資源操作權限的關係。",
+        "reverse": "了解如何讓客戶端取得有限的資源存取授權。"
+      }
+    ],
+    [
+      "rbac",
+      "backend/authorization",
+      {
+        "forward": "了解角色式存取控制所要解決的授權問題。",
+        "reverse": "了解如何依角色與權限判斷存取。"
+      }
+    ],
+    [
+      "abac",
+      "backend/authorization",
+      {
+        "forward": "了解屬性式政策所要解決的授權問題。",
+        "reverse": "了解如何依主體、資源、操作與環境屬性判斷存取。"
+      }
+    ],
+    [
+      "scope",
+      "backend/authorization",
+      {
+        "forward": "區分授權範圍與特定資源操作權限的判斷。",
+        "reverse": "了解 OAuth 如何表達客戶端獲准的存取範圍。"
+      }
+    ],
+    [
+      "least-privilege",
+      "backend/authorization",
+      {
+        "forward": "了解最小權限原則如何落實於資源操作判斷。",
+        "reverse": "了解授權時如何限制不必要的權限。"
+      }
+    ],
+    [
+      "permission-revocation",
+      "backend/authorization",
+      {
+        "forward": "了解授權判斷的對象與操作範圍。",
+        "reverse": "了解先前授予的權限如何撤銷及憑證失效的限制。"
+      }
+    ],
+    [
+      "hmac",
+      "backend/service-identity",
+      {
+        "forward": "區分共享密鑰持有者的訊息驗證與工作負載身分。",
+        "reverse": "了解共享密鑰可如何驗證訊息完整性及密鑰持有者。"
+      }
+    ],
+    [
+      "replay-attack",
+      "backend/idempotency-key",
+      {
+        "forward": "區分防止未授權重放與避免合法操作重送造成重複效果。",
+        "reverse": "了解為何冪等處理之外仍須考慮重放攻擊。"
+      }
+    ],
+    [
+      "credential-leakage",
+      "backend/access-credential",
+      {
+        "forward": "查閱各種存取憑證及其外洩風險與使用限制。",
+        "reverse": "了解憑證被未授權對象取得的安全風險。"
+      }
+    ],
+    [
+      "session-hijacking",
+      "backend/authentication",
+      {
+        "forward": "了解被冒用的工作階段原本如何建立登入身分。",
+        "reverse": "了解有效工作階段遭未授權者控制時如何造成身分冒用。"
+      }
+    ]
+  ]
 }

@@ -899,6 +899,20 @@
           "https://pages.nist.gov/800-63-4/sp800-63b.html"
         ]
       ]
+    },
+    {
+      "id": "opaque-token",
+      "en": "Opaque Token",
+      "zh": "不透明權杖",
+      "category": "憑證與權杖",
+      "definition": "接收端不依賴其內部結構的權杖，通常透過查詢或發放端驗證取得授權資訊。",
+      "example": "API 透過 token introspection 查驗權杖是否有效。",
+      "sources": [
+        [
+          "Opaque Token ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc7662"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1506,6 +1520,31 @@
         ]
       ],
       "note": "Hardware Key 沿用 Security Key 詞條。兩組密碼不是兩種因素；驗證手段與因素類別要分開。"
+    },
+    {
+      "id": "token-formats",
+      "title": "Token 格式比較",
+      "headers": [
+        "格式",
+        "內容",
+        "驗證方式",
+        "取捨"
+      ],
+      "rows": [
+        [
+          "jwt",
+          "JSON claims 的緊湊表示，可簽署或加密",
+          "依 JOSE 規則驗證並檢查 claims",
+          "可本機驗證；撤銷與內容暴露須另設計"
+        ],
+        [
+          "opaque-token",
+          "對接收端不具可依賴結構的不透明值",
+          "通常查詢發放端或內部狀態",
+          "容易集中管理；可能增加查詢延遲與依賴"
+        ]
+      ],
+      "note": "JWT 與 opaque token 是格式/處理方式，不決定是否為 access token；JWT 不代表必然已加密。"
     }
   ],
   "relations": [

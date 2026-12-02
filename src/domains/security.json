@@ -1389,6 +1389,48 @@
           "https://trivy.dev/latest/docs/target/container_image/"
         ]
       ]
+    },
+    {
+      "id": "token-expiration",
+      "en": "Token Expiration",
+      "zh": "權杖到期",
+      "category": "憑證與權杖",
+      "definition": "權杖超過有效期限後不應再被接受。",
+      "example": "API 驗證 JWT 的 exp 並依政策處理時鐘偏差。",
+      "sources": [
+        [
+          "Token Expiration ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc7519"
+        ]
+      ]
+    },
+    {
+      "id": "token-revocation",
+      "en": "Token Revocation",
+      "zh": "權杖撤銷",
+      "category": "憑證與權杖",
+      "definition": "在原有效期限前使權杖或其授權失效的機制。",
+      "example": "應用程式撤回授權後請求授權伺服器撤銷 refresh token。",
+      "sources": [
+        [
+          "Token Revocation ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc7009"
+        ]
+      ]
+    },
+    {
+      "id": "refresh-token-rotation",
+      "en": "Refresh Token Rotation",
+      "zh": "更新權杖輪替",
+      "category": "憑證與權杖",
+      "definition": "每次使用 refresh token 成功取得新權杖時，發放新的 refresh token 並使舊值失效，以降低重用風險。",
+      "example": "授權伺服器偵測已輪替權杖再次使用時依政策撤銷相關授權。",
+      "sources": [
+        [
+          "Refresh Token Rotation ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc9700"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2436,6 +2478,37 @@
         ]
       ],
       "note": "Dependency Scanning 與 SCA 能力重疊，容器掃描可能包含依賴掃描；應搭配可信建置、來源驗證及修復流程。"
+    },
+    {
+      "id": "token-security",
+      "title": "Token 安全機制比較",
+      "headers": [
+        "機制",
+        "觸發時機",
+        "用途",
+        "限制"
+      ],
+      "rows": [
+        [
+          "token-expiration",
+          "超過有效期限",
+          "限制憑證可用時間",
+          "外洩至到期前仍可能遭冒用"
+        ],
+        [
+          "token-revocation",
+          "外洩、登出、權限撤回等",
+          "主動使憑證或授權失效",
+          "需服務支援；自包含權杖未必立即失效"
+        ],
+        [
+          "refresh-token-rotation",
+          "每次成功更新權杖",
+          "替換並停用舊 refresh token，可偵測重用",
+          "需原子更新及處理並行、重用與撤銷策略"
+        ]
+      ],
+      "note": "三者互補：短效 access token 搭配 refresh token rotation 與撤銷；實際失效行為依伺服器驗證策略。"
     }
   ],
   "relations": [

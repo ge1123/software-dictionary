@@ -1025,6 +1025,34 @@
           "https://www.rfc-editor.org/rfc/rfc8018"
         ]
       ]
+    },
+    {
+      "id": "acl",
+      "en": "Access Control List (ACL)",
+      "zh": "存取控制清單",
+      "category": "授權",
+      "definition": "附於資源或用於資源的存取清單，描述哪些主體具備哪些操作權限。",
+      "example": "某文件 ACL 指定 Alice 可讀取、Bob 可編輯。",
+      "sources": [
+        [
+          "Access Control List (ACL) ／ 參考文件",
+          "https://csrc.nist.gov/glossary/term/access_control_list"
+        ]
+      ]
+    },
+    {
+      "id": "rebac",
+      "en": "Relationship-Based Access Control (ReBAC)",
+      "zh": "關係式存取控制",
+      "category": "授權",
+      "definition": "依主體、資源及其關係決定允許的操作。",
+      "example": "文件擁有者、編輯者或上層資料夾成員依關係取得權限。",
+      "sources": [
+        [
+          "Relationship-Based Access Control (ReBAC) ／ 參考文件",
+          "https://openfga.dev/docs/fga"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1184,6 +1212,12 @@
       ],
       "rows": [
         [
+          "acl",
+          "每個資源的存取清單，列出主體及權限",
+          "適合明確的資源級例外",
+          "資源多時需管理大量清單"
+        ],
+        [
           "rbac",
           "使用者被指派的角色及角色權限",
           "適合穩定職務與權限組合",
@@ -1194,9 +1228,15 @@
           "主體、資源、操作與環境屬性及政策",
           "適合跨部門、租戶、時間等動態條件",
           "需維護屬性品質、政策衝突與測試"
+        ],
+        [
+          "rebac",
+          "主體與資源間的關係及關係路徑",
+          "適合共享文件、組織階層及資源繼承",
+          "需管理關係資料、查詢一致性與政策"
         ]
       ],
-      "note": "兩者可互補，例如先以角色限制功能，再以租戶屬性限制資料。"
+      "note": "模型可組合；ACL 偏向資源清單，RBAC 依角色，ABAC 依屬性，ReBAC 依關係。授權引擎仍須一致執行政策。"
     },
     {
       "id": "token-purposes",

@@ -857,6 +857,48 @@
           "https://www.w3.org/TR/webauthn-2/"
         ]
       ]
+    },
+    {
+      "id": "password",
+      "en": "Password",
+      "zh": "密碼",
+      "category": "身分驗證",
+      "definition": "使用者知道的秘密字串，作為知識因素驗證身分。",
+      "example": "輸入密碼，伺服器用適當的密碼雜湊驗證。",
+      "sources": [
+        [
+          "Password ／ 參考文件",
+          "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        ]
+      ]
+    },
+    {
+      "id": "otp",
+      "en": "One-Time Password (OTP)",
+      "zh": "一次性密碼",
+      "category": "身分驗證",
+      "definition": "只能使用一次或受短期限限制且驗證時須防重用的密碼。",
+      "example": "使用驗證器產生的代碼完成登入。",
+      "sources": [
+        [
+          "One-Time Password (OTP) ／ 參考文件",
+          "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        ]
+      ]
+    },
+    {
+      "id": "biometrics",
+      "en": "Biometrics",
+      "zh": "生物特徵驗證",
+      "category": "身分驗證",
+      "definition": "使用指紋、臉部等生物特徵比對作為驗證因素。",
+      "example": "以本機指紋解鎖驗證器，完成密碼學驗證。",
+      "sources": [
+        [
+          "Biometrics ／ 參考文件",
+          "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1427,6 +1469,43 @@
         ]
       ],
       "note": "MFA 是至少兩種不同因素；不是所有 OTP、Passkey 或實體金鑰使用情境都自動構成 MFA。"
+    },
+    {
+      "id": "authentication-factors",
+      "title": "驗證因素比較",
+      "headers": [
+        "手段",
+        "因素類別",
+        "驗證依據",
+        "限制"
+      ],
+      "rows": [
+        [
+          "password",
+          "知識",
+          "知道秘密",
+          "可被猜測、重用或釣魚"
+        ],
+        [
+          "otp",
+          "通常是持有，依產生/傳遞方式而定",
+          "控制驗證器或通訊管道",
+          "OTP 是手段，不是固定因素類別"
+        ],
+        [
+          "biometrics",
+          "生物特徵",
+          "比對指紋、臉部等",
+          "有誤判與隱私問題；宜與裝置結合"
+        ],
+        [
+          "security-key",
+          "持有；可搭配知識或生物特徵",
+          "持有實體驗證器及必要的本機驗證",
+          "硬體本身不代表已驗證兩因素"
+        ]
+      ],
+      "note": "Hardware Key 沿用 Security Key 詞條。兩組密碼不是兩種因素；驗證手段與因素類別要分開。"
     }
   ],
   "relations": [

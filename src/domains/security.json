@@ -1207,6 +1207,34 @@
           "https://csrc.nist.gov/pubs/sp/800/94/final"
         ]
       ]
+    },
+    {
+      "id": "http",
+      "en": "Hypertext Transfer Protocol (HTTP)",
+      "zh": "超文字傳輸協定",
+      "category": "網路安全",
+      "definition": "定義請求與回應語意的應用層協定，本身不要求 TLS 保護。",
+      "example": "HTTP 用 GET 取得資源；敏感傳輸使用 HTTPS。",
+      "sources": [
+        [
+          "Hypertext Transfer Protocol (HTTP) ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc9110"
+        ]
+      ]
+    },
+    {
+      "id": "https",
+      "en": "HTTPS",
+      "zh": "安全 HTTP",
+      "category": "網路安全",
+      "definition": "使用 TLS 保護 HTTP 通訊的方式，提供傳輸機密性及完整性並驗證對端。",
+      "example": "瀏覽器以 HTTPS 連線並驗證網站憑證。",
+      "sources": [
+        [
+          "HTTPS ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc9110"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2077,6 +2105,37 @@
         ]
       ],
       "note": "WAF 聚焦 Web；IDS/IPS 描述偵測與防止功能，現代產品可整合多種能力。"
+    },
+    {
+      "id": "transport-security",
+      "title": "傳輸安全比較",
+      "headers": [
+        "方式",
+        "傳輸保護",
+        "身分驗證",
+        "適用情境"
+      ],
+      "rows": [
+        [
+          "http",
+          "本身不提供 TLS 機密性及完整性",
+          "HTTP 本身不驗證傳輸對端憑證",
+          "受控測試或另有安全傳輸層"
+        ],
+        [
+          "https",
+          "TLS 保護 HTTP 傳輸",
+          "通常驗證伺服器憑證",
+          "網站與 API"
+        ],
+        [
+          "mtls",
+          "TLS 保護傳輸",
+          "雙方驗證對方憑證",
+          "服務對服務或受控客戶端"
+        ]
+      ],
+      "note": "HTTPS 是 HTTP over TLS；mTLS 是 TLS 雙向身分驗證方式，可用於 HTTPS。應用層授權仍不可省略。"
     }
   ],
   "relations": [

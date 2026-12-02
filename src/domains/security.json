@@ -1361,6 +1361,34 @@
           "https://owasp.org/www-project-dependency-check/"
         ]
       ]
+    },
+    {
+      "id": "dependency-scanning",
+      "en": "Dependency Scanning",
+      "zh": "依賴套件掃描",
+      "category": "安全掃描",
+      "definition": "辨識直接與間接軟體依賴及版本，檢查已知漏洞等風險。",
+      "example": "建置時比對套件版本與漏洞公告。",
+      "sources": [
+        [
+          "Dependency Scanning ／ 參考文件",
+          "https://owasp.org/www-project-dependency-check/"
+        ]
+      ]
+    },
+    {
+      "id": "container-scanning",
+      "en": "Container Scanning",
+      "zh": "容器映像掃描",
+      "category": "安全掃描",
+      "definition": "分析容器映像中的套件、檔案及工具支援的設定，以辨識已知漏洞或安全問題。",
+      "example": "發布映像前執行漏洞掃描。",
+      "sources": [
+        [
+          "Container Scanning ／ 參考文件",
+          "https://trivy.dev/latest/docs/target/container_image/"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2377,6 +2405,37 @@
         ]
       ],
       "note": "四者互補；掃描結果須評估真實可達性、風險與修復方式。"
+    },
+    {
+      "id": "supply-chain-scanning",
+      "title": "軟體供應鏈安全比較",
+      "headers": [
+        "方式",
+        "掃描對象",
+        "主要問題",
+        "限制"
+      ],
+      "rows": [
+        [
+          "secret-scanning",
+          "程式碼、歷史、設定及支援的產物",
+          "意外暴露的憑證",
+          "模式未涵蓋的秘密可能漏報"
+        ],
+        [
+          "dependency-scanning",
+          "直接與間接套件及版本",
+          "已知漏洞、依賴風險",
+          "依漏洞資料與元件辨識品質"
+        ],
+        [
+          "container-scanning",
+          "容器映像的 OS 套件、應用依賴與支援的設定",
+          "映像中的已知漏洞或不安全設定",
+          "不等同執行期防護或完整組態稽核"
+        ]
+      ],
+      "note": "Dependency Scanning 與 SCA 能力重疊，容器掃描可能包含依賴掃描；應搭配可信建置、來源驗證及修復流程。"
     }
   ],
   "relations": [

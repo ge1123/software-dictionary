@@ -1109,6 +1109,48 @@
           "https://owasp.org/www-community/attacks/SQL_Injection"
         ]
       ]
+    },
+    {
+      "id": "cookie",
+      "en": "HTTP Cookie",
+      "zh": "HTTP Cookie",
+      "category": "憑證與權杖",
+      "definition": "瀏覽器保存的小型資料，依 Cookie 屬性在符合條件的 HTTP 請求附帶。",
+      "example": "網站使用 HttpOnly、Secure Cookie 保存工作階段識別值。",
+      "sources": [
+        [
+          "HTTP Cookie ／ 參考文件",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+        ]
+      ]
+    },
+    {
+      "id": "local-storage",
+      "en": "Local Storage",
+      "zh": "本機網頁儲存",
+      "category": "憑證與權杖",
+      "definition": "Web Storage API 中依來源保存、通常跨瀏覽器工作階段持續存在的鍵值資料。",
+      "example": "保存不敏感的介面偏好設定。",
+      "sources": [
+        [
+          "Local Storage ／ 參考文件",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+        ]
+      ]
+    },
+    {
+      "id": "session-storage",
+      "en": "Session Storage",
+      "zh": "分頁工作階段儲存",
+      "category": "憑證與權杖",
+      "definition": "Web Storage API 中依來源及頂層瀏覽情境隔離的鍵值資料。",
+      "example": "保存目前分頁的表單暫存內容。",
+      "sources": [
+        [
+          "Session Storage ／ 參考文件",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1907,6 +1949,41 @@
         ]
       ],
       "note": "攻擊面及信任邊界不同；不能以單一輸入過濾取代各層防護。"
+    },
+    {
+      "id": "browser-storage",
+      "title": "瀏覽器資料保存比較",
+      "headers": [
+        "方式",
+        "保存範圍與期限",
+        "自動傳送",
+        "腳本存取",
+        "安全限制"
+      ],
+      "rows": [
+        [
+          "cookie",
+          "依網域、路徑及到期設定",
+          "符合條件的 HTTP 請求會附帶",
+          "未設 HttpOnly 時通常可讀",
+          "須管理 CSRF、XSS、Secure 與 SameSite"
+        ],
+        [
+          "local-storage",
+          "同來源持久保存，直到清除等情況",
+          "否",
+          "同來源腳本可讀寫",
+          "XSS 可讀取；不宜存放長期敏感憑證"
+        ],
+        [
+          "session-storage",
+          "同來源且依頂層分頁隔離，通常關閉分頁後清除",
+          "否",
+          "同來源腳本可讀寫",
+          "XSS 可讀取；分頁隔離不是安全授權"
+        ]
+      ],
+      "note": "Cookie 可設定 HttpOnly；Web Storage 無此屬性。保存機制不等同身分驗證或伺服器授權。"
     }
   ],
   "relations": [

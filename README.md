@@ -15,7 +15,7 @@
 | 確認用詞、版面、範例及關係的寫法 | [詞條維護規範](AGENTS.md) |
 | 新增領域 | 複製 [領域樣板](templates/domain.json) 到 src/domains，再加入 [領域清單](src/terms.js) |
 
-首頁以主題索引卡進入 SQL、後端、.NET 後端、Redis、MQ、電商業務、資料結構與演算法、Infra 基礎設施及 Security 資訊安全詞庫。Security 目前僅收錄初始詞條，其他分類與詞條仍在規劃中。FAE、Frontend、Browser 列在規劃區；領域加入 domains 後，自動顯示可開啟的索引卡及實際詞條數。
+首頁以主題索引卡進入 SQL、後端、.NET 後端、Redis、MQ、電商業務、資料結構與演算法、Infra 基礎設施及 Security 資訊安全詞庫。Security 收錄 52 個詞條入口，分為身分驗證、憑證與權杖、授權與存取控制、密碼學與請求驗證、機密管理、攻擊手法與安全風險、應用程式與供應鏈安全；Authentication 與 Authorization 沿用 Backend 既有定義。FAE、Frontend、Browser 列在規劃區；領域加入 domains 後，自動顯示可開啟的索引卡及實際詞條數。
 
 ## 開發與部署
 

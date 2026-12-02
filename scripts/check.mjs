@@ -89,6 +89,26 @@ for (const term of terms.filter(t => t.domain === 'commerce')) {
   }
 }
 
+// Security uses the shared reference list: named HTTPS documents or existing dictionary routes.
+for (const term of terms.filter(t => t.domain === 'security')) {
+  assert.ok(Array.isArray(term.sources) && term.sources.length > 0, term.id);
+  const urls = new Set();
+  for (const source of term.sources) {
+    assert.ok(Array.isArray(source) && source.length === 2, term.id);
+    const [name, url] = source;
+    assert.ok(typeof name === 'string' && name.trim() && typeof url === 'string', term.id);
+    assert.ok(!urls.has(url), term.id + ' duplicate source');
+    urls.add(url);
+    if (url.startsWith('#')) {
+      const target = url.slice(1);
+      assert.ok(ids.has(target) && target !== term.id, term.id + ' reference route');
+      assert.ok(relatedTerms(term.id).some(t => t.id === target), term.id + ' related reference');
+    } else {
+      assert.equal(new URL(url).protocol, 'https:', term.id);
+    }
+  }
+}
+
 assert.equal(new Set(guides.map(g => g.id)).size, guides.length);
 for (const guide of guides) {
   assert.match(guide.id, slug);

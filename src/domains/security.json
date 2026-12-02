@@ -14,7 +14,11 @@
           "Backend ／ Authentication",
           "#backend/authentication"
         ]
-      ]
+      ],
+      "comparison": {
+        "group": "authn-authz",
+        "hint": "先確認請求代表誰；正式定義與登入情境見 Backend 的 Authentication。"
+      }
     },
     {
       "id": "mfa",
@@ -56,7 +60,11 @@
           "OWASP ／ API Key",
           "https://owasp.org/www-project-api-security/"
         ]
-      ]
+      ],
+      "comparison": {
+        "group": "api-key-hmac",
+        "hint": "直接出示金鑰，由服務驗證其有效性及權限；金鑰本身通常隨請求傳送，不必然驗證請求內容。"
+      }
     },
     {
       "id": "ssh-key-authentication",
@@ -252,7 +260,11 @@
           "Backend ／ Authorization",
           "#backend/authorization"
         ]
-      ]
+      ],
+      "comparison": {
+        "group": "authn-authz",
+        "hint": "再判斷該身分能做什麼；正式定義與資源權限情境見 Backend 的 Authorization。"
+      }
     },
     {
       "id": "oauth-2",
@@ -434,7 +446,11 @@
           "RFC 2104 — HMAC",
           "https://www.rfc-editor.org/rfc/rfc2104"
         ]
-      ]
+      ],
+      "comparison": {
+        "group": "api-key-hmac",
+        "hint": "雙方使用共享密鑰對約定內容計算驗證碼，伺服器比對結果；密鑰本身不隨請求傳送，仍需額外防重放。"
+      }
     },
     {
       "id": "request-signing",
@@ -922,6 +938,142 @@
       {
         "forward": "了解被冒用的工作階段原本如何建立登入身分。",
         "reverse": "了解有效工作階段遭未授權者控制時如何造成身分冒用。"
+      }
+    ],
+    [
+      "authentication",
+      "authorization",
+      {
+        "forward": "完成身分確認後，如何判斷操作權限？",
+        "reverse": "進行權限判斷前，如何確認請求代表誰？"
+      }
+    ],
+    [
+      "api-key",
+      "hmac",
+      {
+        "forward": "比較直接出示金鑰與使用共享密鑰計算驗證碼。",
+        "reverse": "比較請求內容驗證與直接出示 API 金鑰的差異。"
+      }
+    ],
+    [
+      "hmac",
+      "request-signing",
+      {
+        "forward": "如何將 MAC 用於 API 請求簽署？",
+        "reverse": "了解共享密鑰與雜湊函數如何產生 MAC。"
+      }
+    ],
+    [
+      "hmac",
+      "replay-attack",
+      {
+        "forward": "為何有效 HMAC 不代表請求沒有被重放？",
+        "reverse": "為何驗證原始訊息完整性仍不足以防重放？"
+      }
+    ],
+    [
+      "request-signing",
+      "timestamp",
+      {
+        "forward": "如何限制已簽署請求的有效時間？",
+        "reverse": "時間戳如何成為請求簽署的一部分？"
+      }
+    ],
+    [
+      "request-signing",
+      "nonce",
+      {
+        "forward": "如何將單次使用值納入簽署內容？",
+        "reverse": "如何保護 nonce 不被竄改？"
+      }
+    ],
+    [
+      "replay-attack",
+      "timestamp",
+      {
+        "forward": "如何限制重放的時間範圍？",
+        "reverse": "為何時間窗內仍可能發生重放？"
+      }
+    ],
+    [
+      "replay-attack",
+      "nonce",
+      {
+        "forward": "如何辨識已處理過的簽署請求？",
+        "reverse": "為何伺服器需檢查 nonce 是否已使用？"
+      }
+    ],
+    [
+      "mfa",
+      "session-hijacking",
+      {
+        "forward": "為何完成多因素登入後仍須保護有效工作階段？",
+        "reverse": "理解登入驗證與後續工作階段保護的區別。"
+      }
+    ],
+    [
+      "mfa",
+      "credential-leakage",
+      {
+        "forward": "了解登入驗證之外的權杖及金鑰外洩風險。",
+        "reverse": "理解多因素登入不能保護所有已簽發憑證。"
+      }
+    ],
+    [
+      "ssh-key-authentication",
+      "credential-leakage",
+      {
+        "forward": "了解 SSH 驗證不能消除私鑰及其他憑證外洩的風險。",
+        "reverse": "了解 SSH 私鑰持有者驗證的原理。"
+      }
+    ],
+    [
+      "ssh-key-authentication",
+      "infostealer",
+      {
+        "forward": "了解本機裝置感染時的憑證風險。",
+        "reverse": "了解 SSH 私鑰所支援的驗證機制。"
+      }
+    ],
+    [
+      "ssh-key-authentication",
+      "excessive-permissions",
+      {
+        "forward": "為何驗證成功不代表授予的權限適當？",
+        "reverse": "區分 SSH 身分驗證與資源存取授權。"
+      }
+    ],
+    [
+      "mfa",
+      "personal-access-token",
+      {
+        "forward": "了解已簽發的 PAT 與互動式多因素登入的差異。",
+        "reverse": "區分建立權杖時的登入驗證與權杖後續使用。"
+      }
+    ],
+    [
+      "ssh-key-authentication",
+      "ssh-key-pair",
+      {
+        "forward": "了解 SSH 公私鑰的分工。",
+        "reverse": "了解如何使用金鑰證明持有私鑰。"
+      }
+    ],
+    [
+      "credential-leakage",
+      "ci-token",
+      {
+        "forward": "了解 CI 權杖被洩漏時的存取風險。",
+        "reverse": "了解自動化權杖需要防範的外洩風險。"
+      }
+    ],
+    [
+      "credential-leakage",
+      "deploy-key",
+      {
+        "forward": "了解部署金鑰外洩時的存取風險。",
+        "reverse": "了解部署金鑰需要防範的外洩風險。"
       }
     ]
   ]

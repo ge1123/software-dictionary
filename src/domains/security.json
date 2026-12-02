@@ -787,6 +787,76 @@
           "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie"
         ]
       ]
+    },
+    {
+      "id": "sms-otp",
+      "en": "SMS OTP",
+      "zh": "簡訊一次性密碼",
+      "category": "身分驗證",
+      "definition": "透過簡訊傳遞短期一次性密碼以驗證對手機通訊管道的控制。",
+      "example": "登入時輸入收到的簡訊代碼。",
+      "sources": [
+        [
+          "SMS OTP ／ 參考文件",
+          "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        ]
+      ]
+    },
+    {
+      "id": "email-otp",
+      "en": "Email OTP",
+      "zh": "電子郵件一次性密碼",
+      "category": "身分驗證",
+      "definition": "透過信箱傳送一次性代碼以確認信箱存取能力；不必然符合高保證身分驗證要求。",
+      "example": "確認電子郵件地址時輸入短期代碼。",
+      "sources": [
+        [
+          "Email OTP ／ 參考文件",
+          "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        ]
+      ]
+    },
+    {
+      "id": "totp",
+      "en": "TOTP",
+      "zh": "時間型一次性密碼",
+      "category": "身分驗證",
+      "definition": "以共享秘密及時間步長產生短期一次性密碼。",
+      "example": "驗證器每 30 秒更新代碼，伺服器驗證並防重用。",
+      "sources": [
+        [
+          "TOTP ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc6238"
+        ]
+      ]
+    },
+    {
+      "id": "passkey",
+      "en": "Passkey",
+      "zh": "通行金鑰",
+      "category": "身分驗證",
+      "definition": "以 FIDO 公鑰憑證完成與網站來源綁定的驗證，可同步或綁定裝置。",
+      "example": "網站要求裝置簽署挑戰並驗證使用者。",
+      "sources": [
+        [
+          "Passkey ／ 參考文件",
+          "https://fidoalliance.org/passkeys/"
+        ]
+      ]
+    },
+    {
+      "id": "security-key",
+      "en": "Security Key",
+      "zh": "實體安全金鑰",
+      "category": "身分驗證",
+      "definition": "實體驗證器保存或使用密碼學憑證，對驗證挑戰產生證明。",
+      "example": "以 USB 或 NFC 安全金鑰完成 WebAuthn 驗證。",
+      "sources": [
+        [
+          "Security Key ／ 參考文件",
+          "https://www.w3.org/TR/webauthn-2/"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1314,6 +1384,49 @@
         ]
       ],
       "note": "刪除公開檔案或改回私有不能保證已下載的副本消失。"
+    },
+    {
+      "id": "mfa-methods",
+      "title": "多因素驗證方式比較",
+      "headers": [
+        "方式",
+        "驗證依據",
+        "是否構成 MFA",
+        "限制"
+      ],
+      "rows": [
+        [
+          "sms-otp",
+          "手機門號接收一次性密碼",
+          "單獨使用通常不是；與獨立知識因素搭配可構成 MFA",
+          "SIM 交換、釣魚；依政策限制使用"
+        ],
+        [
+          "email-otp",
+          "信箱接收一次性密碼",
+          "單獨不構成；不宜假定信箱是獨立因素",
+          "信箱遭入侵或共用；NIST 不允許 email 作為帶外驗證"
+        ],
+        [
+          "totp",
+          "共享秘密與目前時間產生一次性密碼",
+          "單獨通常不是；搭配獨立密碼可構成 MFA",
+          "可被即時釣魚，需保護種子及避免重用"
+        ],
+        [
+          "passkey",
+          "WebAuthn 公鑰憑證，證明持有並可要求本機使用者驗證",
+          "若確實要求並驗證獨立因素，可構成 MFA；依實作及政策",
+          "需確認 user verification、同步與復原政策"
+        ],
+        [
+          "security-key",
+          "實體驗證器執行密碼學挑戰",
+          "僅觸碰通常是持有因素；搭配 PIN 或生物驗證可構成 MFA",
+          "遺失與備援管理，須確認協定與驗證設定"
+        ]
+      ],
+      "note": "MFA 是至少兩種不同因素；不是所有 OTP、Passkey 或實體金鑰使用情境都自動構成 MFA。"
     }
   ],
   "relations": [

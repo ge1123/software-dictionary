@@ -917,6 +917,41 @@
         ]
       ],
       "note": "兩者可互補，例如先以角色限制功能，再以租戶屬性限制資料。"
+    },
+    {
+      "id": "token-purposes",
+      "title": "Token 用途比較",
+      "headers": [
+        "權杖",
+        "用途",
+        "傳送對象",
+        "有效期限",
+        "外洩風險"
+      ],
+      "rows": [
+        [
+          "oauth-access-token",
+          "存取授權資源",
+          "資源伺服器/API",
+          "通常短效，依發放者設定",
+          "Bearer 權杖可能遭冒用直至失效"
+        ],
+        [
+          "refresh-token",
+          "換取新 access token",
+          "授權伺服器的 token endpoint",
+          "通常較長，可能輪替或撤銷",
+          "可持續換取新權杖，應嚴格保護"
+        ],
+        [
+          "session-token",
+          "維持網站工作階段",
+          "建立該工作階段的網站",
+          "依閒置、絕對到期與伺服器政策",
+          "可能導致工作階段劫持"
+        ]
+      ],
+      "note": "Session cookie 是傳輸/保存方式，Session token 是值；OAuth access token 不等同登入憑證。"
     }
   ],
   "relations": [

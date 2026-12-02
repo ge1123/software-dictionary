@@ -1305,6 +1305,62 @@
           "https://www.pcisecuritystandards.org/documents/Tokenization_Product_Security_Guidelines.pdf"
         ]
       ]
+    },
+    {
+      "id": "sast",
+      "en": "Static Application Security Testing (SAST)",
+      "zh": "靜態應用程式安全測試",
+      "category": "安全掃描",
+      "definition": "不執行目標應用程式而分析程式碼或編譯產物以辨識潛在漏洞。",
+      "example": "CI 掃描程式碼中的不安全資料流。",
+      "sources": [
+        [
+          "Static Application Security Testing (SAST) ／ 參考文件",
+          "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+        ]
+      ]
+    },
+    {
+      "id": "dast",
+      "en": "Dynamic Application Security Testing (DAST)",
+      "zh": "動態應用程式安全測試",
+      "category": "安全掃描",
+      "definition": "透過執行中的應用程式介面測試其安全行為。",
+      "example": "在授權測試環境掃描網站端點。",
+      "sources": [
+        [
+          "Dynamic Application Security Testing (DAST) ／ 參考文件",
+          "https://owasp.org/www-project-web-security-testing-guide/"
+        ]
+      ]
+    },
+    {
+      "id": "iast",
+      "en": "Interactive Application Security Testing (IAST)",
+      "zh": "互動式應用程式安全測試",
+      "category": "安全掃描",
+      "definition": "在應用程式執行及測試時利用插樁或探針分析程式行為與資料流。",
+      "example": "整合測試時由探針追蹤不可信輸入流向。",
+      "sources": [
+        [
+          "Interactive Application Security Testing (IAST) ／ 參考文件",
+          "https://owasp.org/www-project-devsecops-guideline/"
+        ]
+      ]
+    },
+    {
+      "id": "sca",
+      "en": "Software Composition Analysis (SCA)",
+      "zh": "軟體成分分析",
+      "category": "安全掃描",
+      "definition": "辨識軟體使用的第三方元件及其已知漏洞、授權等資訊。",
+      "example": "CI 分析套件鎖定檔中的依賴版本。",
+      "sources": [
+        [
+          "Software Composition Analysis (SCA) ／ 參考文件",
+          "https://owasp.org/www-project-dependency-check/"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2279,6 +2335,48 @@
         ]
       ],
       "note": "依資料用途選擇並可組合；遮罩與代碼化不能自動取代授權或加密。"
+    },
+    {
+      "id": "security-scanning",
+      "title": "資安掃描方式比較",
+      "headers": [
+        "方式",
+        "分析對象",
+        "執行時機",
+        "優點",
+        "限制"
+      ],
+      "rows": [
+        [
+          "sast",
+          "原始碼或編譯產物",
+          "開發與 CI",
+          "不需執行應用，可指出程式位置",
+          "可能誤報或漏掉執行期問題"
+        ],
+        [
+          "dast",
+          "執行中的應用介面",
+          "測試或預備環境",
+          "觀察實際外部行為",
+          "需有效測試覆蓋，定位程式位置較難"
+        ],
+        [
+          "iast",
+          "執行期程式與資料流",
+          "整合測試",
+          "可關聯請求與程式位置",
+          "須部署探針且依測試覆蓋"
+        ],
+        [
+          "sca",
+          "第三方元件與版本",
+          "建置及持續監控",
+          "識別已知漏洞與授權資訊",
+          "不代表漏洞可達或無未知漏洞"
+        ]
+      ],
+      "note": "四者互補；掃描結果須評估真實可達性、風險與修復方式。"
     }
   ],
   "relations": [

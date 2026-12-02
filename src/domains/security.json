@@ -1053,6 +1053,62 @@
           "https://openfga.dev/docs/fga"
         ]
       ]
+    },
+    {
+      "id": "xss",
+      "en": "Cross-Site Scripting (XSS)",
+      "zh": "跨站腳本攻擊",
+      "category": "攻擊",
+      "definition": "應用程式使不可信內容在受害者瀏覽器中以腳本執行。",
+      "example": "顯示使用者留言前依 HTML 情境編碼。",
+      "sources": [
+        [
+          "Cross-Site Scripting (XSS) ／ 參考文件",
+          "https://owasp.org/www-community/attacks/xss/"
+        ]
+      ]
+    },
+    {
+      "id": "csrf",
+      "en": "Cross-Site Request Forgery (CSRF)",
+      "zh": "跨站請求偽造",
+      "category": "攻擊",
+      "definition": "誘使已認證瀏覽器送出非使用者意圖的請求。",
+      "example": "修改帳戶設定時驗證 CSRF token。",
+      "sources": [
+        [
+          "Cross-Site Request Forgery (CSRF) ／ 參考文件",
+          "https://owasp.org/www-community/attacks/csrf"
+        ]
+      ]
+    },
+    {
+      "id": "ssrf",
+      "en": "Server-Side Request Forgery (SSRF)",
+      "zh": "伺服器端請求偽造",
+      "category": "攻擊",
+      "definition": "應用程式受到不可信輸入影響，向非預期目的地發送伺服器端請求。",
+      "example": "下載外部圖片服務限制可連線的目的地。",
+      "sources": [
+        [
+          "Server-Side Request Forgery (SSRF) ／ 參考文件",
+          "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+        ]
+      ]
+    },
+    {
+      "id": "sql-injection",
+      "en": "SQL Injection",
+      "zh": "SQL 注入",
+      "category": "攻擊",
+      "definition": "不可信輸入改變原本 SQL 查詢的結構或語意。",
+      "example": "登入查詢使用參數化 SQL 而非字串拼接。",
+      "sources": [
+        [
+          "SQL Injection ／ 參考文件",
+          "https://owasp.org/www-community/attacks/SQL_Injection"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1814,6 +1870,43 @@
         ]
       ],
       "note": "一般快速雜湊不適合直接儲存密碼；使用獨立 salt、適當成本及成熟函式庫，並依實際環境調整。"
+    },
+    {
+      "id": "web-attacks",
+      "title": "網頁攻擊比較",
+      "headers": [
+        "攻擊",
+        "攻擊面",
+        "影響",
+        "防禦"
+      ],
+      "rows": [
+        [
+          "xss",
+          "瀏覽器執行不受信任的腳本",
+          "讀取可存取資料、代發請求",
+          "依輸出情境編碼、消毒、CSP 作縱深防護"
+        ],
+        [
+          "csrf",
+          "瀏覽器帶入既有認證發送非預期請求",
+          "未經使用者意圖的狀態變更",
+          "CSRF token、來源檢查、SameSite"
+        ],
+        [
+          "ssrf",
+          "伺服器依不可信輸入發送請求",
+          "非預期內部或外部資源存取",
+          "目的地允許清單、網路隔離及重新導向驗證"
+        ],
+        [
+          "sql-injection",
+          "不可信輸入改變 SQL 語意",
+          "未授權資料讀寫",
+          "參數化查詢、最小權限、必要的輸入驗證"
+        ]
+      ],
+      "note": "攻擊面及信任邊界不同；不能以單一輸入過濾取代各層防護。"
     }
   ],
   "relations": [

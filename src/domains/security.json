@@ -1235,6 +1235,48 @@
           "https://www.rfc-editor.org/rfc/rfc9110"
         ]
       ]
+    },
+    {
+      "id": "vpn",
+      "en": "Virtual Private Network (VPN)",
+      "zh": "虛擬私人網路",
+      "category": "網路安全",
+      "definition": "透過受保護通道在網路之間或遠端裝置與網路之間建立邏輯連線。",
+      "example": "員工透過公司 VPN 存取允許的內部網段。",
+      "sources": [
+        [
+          "Virtual Private Network (VPN) ／ 參考文件",
+          "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+        ]
+      ]
+    },
+    {
+      "id": "ssh-tunnel",
+      "en": "SSH Tunnel",
+      "zh": "SSH 通道",
+      "category": "網路安全",
+      "definition": "使用 SSH 安全通道轉送其他 TCP 連線。",
+      "example": "管理者透過核准的 SSH 轉送連到內部服務。",
+      "sources": [
+        [
+          "SSH Tunnel ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc4254"
+        ]
+      ]
+    },
+    {
+      "id": "ztna",
+      "en": "Zero Trust Network Access (ZTNA)",
+      "zh": "零信任網路存取",
+      "category": "網路安全",
+      "definition": "以身分、裝置與政策判斷資源存取，不因網路位置自動信任。",
+      "example": "員工通過身分與裝置檢查後才存取指定內部應用。",
+      "sources": [
+        [
+          "Zero Trust Network Access (ZTNA) ／ 參考文件",
+          "https://csrc.nist.gov/pubs/sp/800/207/final"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -2136,6 +2178,37 @@
         ]
       ],
       "note": "HTTPS 是 HTTP over TLS；mTLS 是 TLS 雙向身分驗證方式，可用於 HTTPS。應用層授權仍不可省略。"
+    },
+    {
+      "id": "network-access-security",
+      "title": "網路連線安全比較",
+      "headers": [
+        "機制",
+        "主要用途",
+        "存取粒度",
+        "限制"
+      ],
+      "rows": [
+        [
+          "vpn",
+          "建立受保護的網路連線",
+          "依路由與網路政策",
+          "連上網路不等同授權每個資源"
+        ],
+        [
+          "ssh-tunnel",
+          "透過 SSH 轉送特定連線",
+          "連接埠或代理",
+          "須限制轉送權限及管理 SSH 憑證"
+        ],
+        [
+          "ztna",
+          "依身分、裝置及政策存取指定資源",
+          "應用或資源",
+          "依賴身分、裝置與持續政策判斷"
+        ]
+      ],
+      "note": "VPN 與 SSH Tunnel 是連線機制；ZTNA 是以資源為中心的存取架構，可使用安全通道。"
     }
   ],
   "relations": [

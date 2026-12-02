@@ -913,6 +913,34 @@
           "https://www.rfc-editor.org/rfc/rfc7662"
         ]
       ]
+    },
+    {
+      "id": "jws",
+      "en": "JSON Web Signature (JWS)",
+      "zh": "JSON 網路簽章",
+      "category": "密碼學",
+      "definition": "以數位簽章或 MAC 保護內容的 JOSE 標準。",
+      "example": "API 驗證已簽署 JWT 的 JWS 簽章與允許的演算法。",
+      "sources": [
+        [
+          "JSON Web Signature (JWS) ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc7515"
+        ]
+      ]
+    },
+    {
+      "id": "jwe",
+      "en": "JSON Web Encryption (JWE)",
+      "zh": "JSON 網路加密",
+      "category": "密碼學",
+      "definition": "以認證加密保護內容機密性與完整性的 JOSE 標準。",
+      "example": "服務以收件方金鑰加密需要保密的 claims。",
+      "sources": [
+        [
+          "JSON Web Encryption (JWE) ／ 參考文件",
+          "https://www.rfc-editor.org/rfc/rfc7516"
+        ]
+      ]
     }
   ],
   "comparisonTables": [
@@ -1545,6 +1573,37 @@
         ]
       ],
       "note": "JWT 與 opaque token 是格式/處理方式，不決定是否為 access token；JWT 不代表必然已加密。"
+    },
+    {
+      "id": "jose-standards",
+      "title": "JOSE 標準比較",
+      "headers": [
+        "標準",
+        "用途",
+        "內容",
+        "安全性"
+      ],
+      "rows": [
+        [
+          "jwt",
+          "表示 claims",
+          "可由 JWS 或 JWE 承載",
+          "驗證方式取決於表示及應用政策"
+        ],
+        [
+          "jws",
+          "簽署或 MAC 保護內容",
+          "受保護標頭、payload、簽章/MAC",
+          "完整性與來源驗證；不提供機密性"
+        ],
+        [
+          "jwe",
+          "加密內容",
+          "加密金鑰資料、IV、密文、驗證標籤等",
+          "機密性與認證加密完整性；不必然證明發送者身分"
+        ]
+      ],
+      "note": "JWT 是 claims 格式，JWS/JWE 是 JOSE 保護機制；可巢狀組合，不是三種互斥權杖。"
     }
   ],
   "relations": [

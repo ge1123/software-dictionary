@@ -57,6 +57,8 @@ dd { margin: 2px 0 0; }
 .isolation-matrix table { border-collapse: collapse; width: 100%; margin-block: .5rem; }
 .isolation-matrix th, .isolation-matrix td { padding: .4rem clamp(.2rem, 1vw, .75rem); border-bottom: 1px solid #ced6ca; text-align: center; }
 .isolation-matrix th:first-child { text-align: start; }
+.isolation-matrix .reading-example { text-align: start; }
+.isolation-matrix .term-table-scroll table { min-width: 36rem; }
 .isolation-matrix thead { background: #eaf1e7; }
 .isolation-matrix a { color: #37664d; text-decoration: underline; }
 .isolation-matrix p { font-size: .85rem; }

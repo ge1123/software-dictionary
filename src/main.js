@@ -10,10 +10,11 @@ const withdrawnEntries = new Set([
 ]);
 const isolationAnomalies = ['dirty-read', 'non-repeatable-read', 'phantom-read'];
 const isolationLevels = [
-  { id: 'read-uncommitted', allowed: [true, true, true] },
-  { id: 'read-committed', allowed: [false, true, true] },
-  { id: 'repeatable-read', allowed: [false, false, true] },
-  { id: 'serializable', allowed: [false, false, false] }
+  { id: 'read-uncommitted', allowed: [true, true, true], example: 'B 改價後還沒提交，A 就可能讀到 120 元。' },
+  { id: 'read-committed', allowed: [false, true, true], example: 'A 只讀到已提交的價格。在兩次查詢之間，若 B 提交改價，A 仍可能先看到 100 元、再看到 120 元。啟用 RCSI 時，每條 SQL 各自讀取一份快照。' },
+  { id: 'repeatable-read', allowed: [false, false, true], example: 'A 讀過商品 X 後，B 要改 X 的價格須等 A 的交易結束。但 B 仍可能新增另一件符合條件的商品。' },
+  { id: 'serializable', allowed: [false, false, false], example: 'A 查過低於 100 元的商品後，資料庫會保護查詢範圍。B 要插入一件 80 元商品，須等 A 的交易結束。' },
+  { id: 'snapshot-isolation', allowed: [false, false, false], example: 'A 在同一筆交易先查總額、再查明細，兩次共用同一份快照。B 在中途新增並提交的訂單，兩次都看不到。' }
 ];
 const isolationEntries = new Set(['isolation-level', ...isolationAnomalies, ...isolationLevels.map(level => level.id)]);
 const isolationColumns = isolationAnomalies.map(id => terms.find(term => term.id === id));

@@ -26,6 +26,13 @@ npm ci
 npm run dev
 ```
 
-`npm run check` 驗證詞條、範例欄位與雙向參照，`npm run build` 產生靜態站。前往 GitHub 的 Actions → SQL dictionary → Run workflow，選擇分支後手動執行。選擇 `main` 時，建置與測試通過後會部署至 GitHub Pages。其他分支只執行建置與測試。
+`npm run check` 驗證詞條、範例欄位與雙向參照，`npm run build` 產生靜態站。推送以 `v` 開頭的版本 tag 會觸發 CI/CD。建置與測試通過後，GitHub Actions 會將該 tag 指向的版本部署至 GitHub Pages。
+
+在要發布的 commit 上建立 tag，再推送到 GitHub。以下以 `v1.2.0` 為例：
+
+```sh
+git tag -a v1.2.0 -m "發布詞典 v1.2.0"
+git push origin v1.2.0
+```
 
 部署成功後，[`pages-live`](https://github.com/ge1123/software-dictionary/commits/pages-live/) 指向本次上線的 commit。每次部署另保留 `pages-<run_id>-<run_attempt>` tag，方便從 Actions 執行紀錄查回該版本。

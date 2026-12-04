@@ -1,12 +1,15 @@
 name: SQL dictionary
 on:
-  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event.deleted == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,11 +25,11 @@ jobs:
         env:
           CHROME_BIN: /usr/bin/google-chrome
       - uses: actions/upload-pages-artifact@v4
-        if: github.ref == 'refs/heads/main'
         with:
           path: dist
 
   redelivery:
+    if: github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -34,7 +37,6 @@ jobs:
       - run: bash labs/rabbitmq-redelivery/run.sh
 
   deploy:
-    if: github.ref == 'refs/heads/main'
     needs: [build, redelivery]
     runs-on: ubuntu-latest
     concurrency:
